@@ -1,0 +1,84 @@
+<section class="products" id="shop">
+  <div class="section-header">
+    <div class="section-label">{{ section.settings.section_label }}</div>
+    <h2 class="section-title">{{ section.settings.section_title }}</h2>
+  </div>
+  
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all')">Alle</button>
+    {% for collection in shop.collections %}
+      <button class="filter-btn" onclick="filterProducts('{{ collection.handle }}')">{{ collection.title }}</button>
+    {% endfor %}
+  </div>
+  
+  <div class="product-grid" id="productGrid">
+    {% for product in shop.products limit: 12 %}
+      <div class="product-card" data-category="{{ product.type | downcase | replace: ' ', '-' }}">
+        <div class="product-img">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title }}">
+          {% else %}
+            <span class="product-img-placeholder">SMDB</span>
+          {% endif %}
+          
+          {% if product.tags contains 'bestseller' %}
+            <span class="product-badge">Bestseller</span>
+          {% elsif product.tags contains 'neu' %}
+            <span class="product-badge">Neu</span>
+          {% elsif product.tags contains 'limited' %}
+            <span class="product-badge">Limited</span>
+          {% endif %}
+          
+          <button class="product-quick-add" onclick="openSizeModal({{ product.id }}, '{{ product.title }}', '{{ product.price | money_without_trailing_zeros }}', '{{ product.variants | map: 'option1' | join: ',' }}')">+ Hinzufügen</button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">{{ product.title }}</div>
+          <div class="product-price">{{ product.price | money_without_trailing_zeros }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .section-header { text-align: center; padding: 80px 24px 48px; }
+  .section-label { font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(0,0,0,0.55); margin-bottom: 12px; }
+  .section-title { font-size: clamp(32px, 5vw, 48px); font-weight: 600; letter-spacing: -1px; line-height: 1.1; }
+  .products { background: #f5f5f7; padding: 0 clamp(20px, 4vw, 48px) 80px; }
+  .filter-bar { display: flex; justify-content: center; gap: 8px; margin-bottom: 48px; flex-wrap: wrap; }
+  .filter-btn { padding: 10px 24px; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(0,0,0,0.55); background: #ffffff; border-radius: 980px; transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); border: 1px solid transparent; cursor: pointer; }
+  .filter-btn:hover, .filter-btn.active { color: #1d1d1f; background: #ffffff; border-color: #1d1d1f; }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+  .product-card { background: #ffffff; border-radius: 12px; overflow: hidden; transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); cursor: pointer; }
+  .product-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.12); transform: translateY(-4px); }
+  .product-img { aspect-ratio: 3/4; background: #f5f5f7; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; }
+  .product-img-placeholder { font-size: 64px; font-weight: 700; color: rgba(0,0,0,0.04); letter-spacing: 4px; }
+  .product-badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; background: #1d1d1f; color: #ffffff; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; border-radius: 4px; }
+  .product-quick-add { position: absolute; bottom: 12px; left: 12px; right: 12px; padding: 12px; background: #1d1d1f; color: #ffffff; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; text-align: center; border-radius: 8px; opacity: 0; transform: translateY(8px); transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); border: none; cursor: pointer; }
+  .product-card:hover .product-quick-add { opacity: 1; transform: translateY(0); }
+  .product-info { padding: 16px 20px 20px; }
+  .product-name { font-size: 15px; font-weight: 500; letter-spacing: -0.2px; margin-bottom: 4px; }
+  .product-price { font-size: 14px; color: rgba(0,0,0,0.55); font-weight: 400; }
+  @media (max-width: 640px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .product-info { padding: 12px 14px 16px; } .product-name { font-size: 13px; } .product-price { font-size: 12px; } }
+</style>
+
+{% schema %}
+{
+  "name": "Produkte",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_label",
+      "label": "Section Label",
+      "default": "Kollektion"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Titel",
+      "default": "Alle Produkte"
+    }
+  ]
+}
+{% endschema %}

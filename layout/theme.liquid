@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }} - SMDB</title>
+  <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+  {{ content_for_header }}
+</head>
+<body>
+  {% section 'header' %}
+  
+  <main>
+    {{ content_for_layout }}
+  </main>
+  
+  {% section 'footer' %}
+  
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <span class="cart-title">Warenkorb</span>
+      <button class="cart-close" onclick="toggleCart()">x</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">Dein Warenkorb ist leer</div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span class="cart-total-label">Gesamt</span>
+        <span class="cart-total-price" id="cartTotal">0 EUR</span>
+      </div>
+      <button class="cart-checkout" onclick="window.location.href='/cart'">Zur Kasse</button>
+      <p class="cart-shipping-note">Kostenloser Versand ab 75 EUR</p>
+    </div>
+  </div>
+
+  <!-- Size Modal -->
+  <div class="size-modal-overlay" id="sizeModal">
+    <div class="size-modal">
+      <div class="size-modal-title" id="sizeModalTitle"></div>
+      <div class="size-modal-price" id="sizeModalPrice"></div>
+      <div class="size-modal-label">Größe wählen</div>
+      <div class="size-options" id="sizeOptions"></div>
+      <button class="size-modal-add" id="sizeModalAdd" onclick="addToCartConfirm()">In den Warenkorb</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="{{ 'theme.js' | asset_url }}"></script>
+</body>
+</html>

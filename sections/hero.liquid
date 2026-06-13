@@ -1,0 +1,95 @@
+<section class="hero">
+  <div class="hero-label">{{ section.settings.hero_label }}</div>
+  <h1 class="hero-title">{{ section.settings.hero_title }}</h1>
+  <p class="hero-subtitle">{{ section.settings.hero_subtitle }}</p>
+  <a href="#shop" class="hero-cta">{{ section.settings.hero_cta_text }}</a>
+  <div class="hero-scroll"></div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    {% for i in (1..4) %}
+      <span class="marquee-item">{{ section.settings.marquee_text_1 }}</span>
+      <span class="marquee-item">-</span>
+      <span class="marquee-item">{{ section.settings.marquee_text_2 }}</span>
+      <span class="marquee-item">-</span>
+      <span class="marquee-item">{{ section.settings.marquee_text_3 }}</span>
+      <span class="marquee-item">-</span>
+      <span class="marquee-item">{{ section.settings.marquee_text_4 }}</span>
+      <span class="marquee-item">-</span>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .hero { min-height: 100vh; background: #000000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 140px 24px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.03) 0%, transparent 70%); }
+  .hero-label { font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 24px; position: relative; }
+  .hero-title { font-size: clamp(48px, 10vw, 96px); font-weight: 700; letter-spacing: -2px; line-height: 1.02; color: #ffffff; margin-bottom: 24px; position: relative; }
+  .hero-subtitle { font-size: clamp(16px, 2vw, 21px); font-weight: 300; color: rgba(255,255,255,0.6); max-width: 480px; margin-bottom: 48px; line-height: 1.5; position: relative; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 8px; padding: 16px 40px; background: #ffffff; color: #1d1d1f; font-size: 14px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 980px; transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); position: relative; }
+  .hero-cta:hover { background: rgba(255,255,255,0.85); transform: translateY(-1px); }
+  .hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); width: 24px; height: 40px; border: 2px solid rgba(255,255,255,0.2); border-radius: 12px; display: flex; justify-content: center; }
+  .hero-scroll::after { content: ''; width: 3px; height: 8px; background: rgba(255,255,255,0.4); border-radius: 2px; margin-top: 6px; animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(8px); opacity: 1; } }
+  .marquee { background: #000000; padding: 16px 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.06); }
+  .marquee-track { display: flex; gap: 48px; animation: marqueeAnim 25s linear infinite; width: max-content; }
+  .marquee-item { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); white-space: nowrap; font-weight: 400; }
+  @keyframes marqueeAnim { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_label",
+      "label": "Label",
+      "default": "SS26 Kollektion"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Titel",
+      "default": "SMDB"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Untertitel",
+      "default": "Streetwear mit Haltung. Designed in Deutschland, getragen auf der Strasse."
+    },
+    {
+      "type": "text",
+      "id": "hero_cta_text",
+      "label": "CTA Button Text",
+      "default": "Jetzt shoppen"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_1",
+      "label": "Marquee Text 1",
+      "default": "Kostenloser Versand ab 75 EUR"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_2",
+      "label": "Marquee Text 2",
+      "default": "Premium Qualitaet"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_3",
+      "label": "Marquee Text 3",
+      "default": "Made in Europe"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text_4",
+      "label": "Marquee Text 4",
+      "default": "14 Tage Rueckgabe"
+    }
+  ]
+}
+{% endschema %}
