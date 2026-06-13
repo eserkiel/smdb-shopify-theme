@@ -1,25 +1,16 @@
 <section class="hero">
   <div class="hero-label">{{ section.settings.hero_label }}</div>
-  <h1 class="hero-title">{{ section.settings.hero_title }}</h1>
+  <h1 class="hero-title">
+    {% if section.settings.hero_image %}
+      <img src="{{ section.settings.hero_image | image_url: width: 500 }}" alt="SMDB" style="height:clamp(180px, 30vw, 340px);width:auto;display:inline-block;">
+    {% else %}
+      {{ section.settings.hero_title }}
+    {% endif %}
+  </h1>
   <p class="hero-subtitle">{{ section.settings.hero_subtitle }}</p>
   <a href="#shop" class="hero-cta">{{ section.settings.hero_cta_text }}</a>
   <div class="hero-scroll"></div>
 </section>
-
-<div class="marquee">
-  <div class="marquee-track">
-    {% for i in (1..4) %}
-      <span class="marquee-item">{{ section.settings.marquee_text_1 }}</span>
-      <span class="marquee-item">-</span>
-      <span class="marquee-item">{{ section.settings.marquee_text_2 }}</span>
-      <span class="marquee-item">-</span>
-      <span class="marquee-item">{{ section.settings.marquee_text_3 }}</span>
-      <span class="marquee-item">-</span>
-      <span class="marquee-item">{{ section.settings.marquee_text_4 }}</span>
-      <span class="marquee-item">-</span>
-    {% endfor %}
-  </div>
-</div>
 
 <style>
   .hero { min-height: 100vh; background: #000000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 140px 24px 80px; position: relative; overflow: hidden; }
@@ -32,64 +23,17 @@
   .hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); width: 24px; height: 40px; border: 2px solid rgba(255,255,255,0.2); border-radius: 12px; display: flex; justify-content: center; }
   .hero-scroll::after { content: ''; width: 3px; height: 8px; background: rgba(255,255,255,0.4); border-radius: 2px; margin-top: 6px; animation: scrollPulse 2s ease-in-out infinite; }
   @keyframes scrollPulse { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(8px); opacity: 1; } }
-  .marquee { background: #000000; padding: 16px 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.06); }
-  .marquee-track { display: flex; gap: 48px; animation: marqueeAnim 25s linear infinite; width: max-content; }
-  .marquee-item { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); white-space: nowrap; font-weight: 400; }
-  @keyframes marqueeAnim { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 </style>
 
 {% schema %}
 {
   "name": "Hero",
   "settings": [
-    {
-      "type": "text",
-      "id": "hero_label",
-      "label": "Label",
-      "default": "SS26 Kollektion"
-    },
-    {
-      "type": "text",
-      "id": "hero_title",
-      "label": "Titel",
-      "default": "SMDB"
-    },
-    {
-      "type": "textarea",
-      "id": "hero_subtitle",
-      "label": "Untertitel",
-      "default": "Streetwear mit Haltung. Designed in Deutschland, getragen auf der Strasse."
-    },
-    {
-      "type": "text",
-      "id": "hero_cta_text",
-      "label": "CTA Button Text",
-      "default": "Jetzt shoppen"
-    },
-    {
-      "type": "text",
-      "id": "marquee_text_1",
-      "label": "Marquee Text 1",
-      "default": "Kostenloser Versand ab 75 EUR"
-    },
-    {
-      "type": "text",
-      "id": "marquee_text_2",
-      "label": "Marquee Text 2",
-      "default": "Premium Qualitaet"
-    },
-    {
-      "type": "text",
-      "id": "marquee_text_3",
-      "label": "Marquee Text 3",
-      "default": "Made in Europe"
-    },
-    {
-      "type": "text",
-      "id": "marquee_text_4",
-      "label": "Marquee Text 4",
-      "default": "14 Tage Rueckgabe"
-    }
+    { "type": "text", "id": "hero_label", "label": "Label", "default": "SS26 Kollektion" },
+    { "type": "text", "id": "hero_title", "label": "Titel", "default": "SMDB" },
+    { "type": "image_picker", "id": "hero_image", "label": "Logo/Bild" },
+    { "type": "textarea", "id": "hero_subtitle", "label": "Untertitel", "default": "Streetwear mit Haltung. Designed in Deutschland, getragen auf der Strasse." },
+    { "type": "text", "id": "hero_cta_text", "label": "Button Text", "default": "Jetzt shoppen" }
   ]
 }
 {% endschema %}

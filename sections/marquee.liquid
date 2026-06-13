@@ -1,0 +1,29 @@
+<div class="marquee">
+  <div class="marquee-track">
+    {% for i in (1..4) %}
+      <span class="marquee-item">{{ section.settings.marquee_text_1 }}</span><span class="marquee-item">-</span>
+      <span class="marquee-item">{{ section.settings.marquee_text_2 }}</span><span class="marquee-item">-</span>
+      <span class="marquee-item">{{ section.settings.marquee_text_3 }}</span><span class="marquee-item">-</span>
+      <span class="marquee-item">{{ section.settings.marquee_text_4 }}</span><span class="marquee-item">-</span>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .marquee { background: #000000; padding: 16px 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.06); }
+  .marquee-track { display: flex; gap: 48px; animation: marqueeAnim 25s linear infinite; width: max-content; }
+  .marquee-item { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); white-space: nowrap; font-weight: 400; }
+  @keyframes marqueeAnim { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+
+{% schema %}
+{
+  "name": "Marquee Banner",
+  "settings": [
+    { "type": "text", "id": "marquee_text_1", "label": "Text 1", "default": "Kostenloser Versand ab 75 EUR" },
+    { "type": "text", "id": "marquee_text_2", "label": "Text 2", "default": "Premium Qualitaet" },
+    { "type": "text", "id": "marquee_text_3", "label": "Text 3", "default": "Made in Europe" },
+    { "type": "text", "id": "marquee_text_4", "label": "Text 4", "default": "14 Tage Rueckgabe" }
+  ]
+}
+{% endschema %}

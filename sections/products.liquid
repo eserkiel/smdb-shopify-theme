@@ -1,26 +1,20 @@
 <section class="products" id="shop">
-  <div class="section-header">
-    <div class="section-label">{{ section.settings.section_label }}</div>
-    <h2 class="section-title">{{ section.settings.section_title }}</h2>
-  </div>
-  
+  <div class="section-header"><div class="section-label">{{ section.settings.section_label }}</div><h2 class="section-title">{{ section.settings.section_title }}</h2></div>
   <div class="filter-bar">
     <button class="filter-btn active" onclick="filterProducts('all')">Alle</button>
-    {% for collection in shop.collections %}
+    {% for collection in shop.collections limit: 5 %}
       <button class="filter-btn" onclick="filterProducts('{{ collection.handle }}')">{{ collection.title }}</button>
     {% endfor %}
   </div>
-  
   <div class="product-grid" id="productGrid">
     {% for product in shop.products limit: 12 %}
-      <div class="product-card" data-category="{{ product.type | downcase | replace: ' ', '-' }}">
+      <div class="product-card">
         <div class="product-img">
           {% if product.featured_image %}
-            <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title }}">
+            <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title }}" style="width:100%; height:100%; object-fit:cover;">
           {% else %}
             <span class="product-img-placeholder">SMDB</span>
           {% endif %}
-          
           {% if product.tags contains 'bestseller' %}
             <span class="product-badge">Bestseller</span>
           {% elsif product.tags contains 'neu' %}
@@ -28,8 +22,7 @@
           {% elsif product.tags contains 'limited' %}
             <span class="product-badge">Limited</span>
           {% endif %}
-          
-          <button class="product-quick-add" onclick="openSizeModal({{ product.id }}, '{{ product.title }}', '{{ product.price | money_without_trailing_zeros }}', '{{ product.variants | map: 'option1' | join: ',' }}')">+ Hinzufügen</button>
+          <button class="product-quick-add" onclick="openSizeModal({{ product.id }}, '{{ product.title | escape }}', '{{ product.price | money_without_trailing_zeros }}', '{{ product.variants | map: 'option1' | join: ',' | escape }}')">+ Hinzufügen</button>
         </div>
         <div class="product-info">
           <div class="product-name">{{ product.title }}</div>
@@ -52,7 +45,6 @@
   .product-card { background: #ffffff; border-radius: 12px; overflow: hidden; transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); cursor: pointer; }
   .product-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.12); transform: translateY(-4px); }
   .product-img { aspect-ratio: 3/4; background: #f5f5f7; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  .product-img img { width: 100%; height: 100%; object-fit: cover; }
   .product-img-placeholder { font-size: 64px; font-weight: 700; color: rgba(0,0,0,0.04); letter-spacing: 4px; }
   .product-badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; background: #1d1d1f; color: #ffffff; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; border-radius: 4px; }
   .product-quick-add { position: absolute; bottom: 12px; left: 12px; right: 12px; padding: 12px; background: #1d1d1f; color: #ffffff; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; text-align: center; border-radius: 8px; opacity: 0; transform: translateY(8px); transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); border: none; cursor: pointer; }
@@ -67,18 +59,8 @@
 {
   "name": "Produkte",
   "settings": [
-    {
-      "type": "text",
-      "id": "section_label",
-      "label": "Section Label",
-      "default": "Kollektion"
-    },
-    {
-      "type": "text",
-      "id": "section_title",
-      "label": "Section Titel",
-      "default": "Alle Produkte"
-    }
+    { "type": "text", "id": "section_label", "label": "Label", "default": "Kollektion" },
+    { "type": "text", "id": "section_title", "label": "Titel", "default": "Alle Produkte" }
   ]
 }
 {% endschema %}

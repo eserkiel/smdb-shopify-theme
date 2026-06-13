@@ -2,13 +2,13 @@
   <div class="footer-grid">
     <div>
       <div class="footer-brand-name">{{ shop.name }}</div>
-      <p class="footer-brand-text">Streetwear mit Haltung. Designed in Deutschland, produziert in Europa.</p>
+      <p class="footer-brand-text">{{ section.settings.footer_brand_text }}</p>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Shop</div>
       <ul>
         <li><a href="/collections/all">Alle Produkte</a></li>
-        {% for collection in shop.collections %}
+        {% for collection in shop.collections limit: 4 %}
           <li><a href="{{ collection.url }}">{{ collection.title }}</a></li>
         {% endfor %}
       </ul>
@@ -16,9 +16,9 @@
     <div class="footer-col">
       <div class="footer-col-title">Info</div>
       <ul>
-        <li><a href="#about">Über uns</a></li>
-        <li><a href="/policies/refund-policy">Rückgabe</a></li>
+        <li><a href="#about">Ueber uns</a></li>
         <li><a href="/policies/shipping-policy">Versand</a></li>
+        <li><a href="/policies/refund-policy">Rueckgabe</a></li>
         <li><a href="/pages/kontakt">Kontakt</a></li>
       </ul>
     </div>
@@ -34,9 +34,9 @@
   <div class="footer-bottom">
     <div class="footer-copy">{{ 'now' | date: '%Y' }} {{ shop.name }}. Alle Rechte vorbehalten.</div>
     <div class="footer-social">
-      <a href="#">IG</a>
-      <a href="#">TT</a>
-      <a href="#">YT</a>
+      <a href="{{ section.settings.social_ig }}">IG</a>
+      <a href="{{ section.settings.social_tt }}">TT</a>
+      <a href="{{ section.settings.social_yt }}">YT</a>
     </div>
   </div>
 </footer>
@@ -59,3 +59,15 @@
   @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
   @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; gap: 24px; } .footer-bottom { flex-direction: column; gap: 16px; text-align: center; } }
 </style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "textarea", "id": "footer_brand_text", "label": "Brand Text", "default": "Streetwear mit Haltung. Designed in Deutschland, produziert in Europa." },
+    { "type": "text", "id": "social_ig", "label": "Instagram Link", "default": "#" },
+    { "type": "text", "id": "social_tt", "label": "TikTok Link", "default": "#" },
+    { "type": "text", "id": "social_yt", "label": "YouTube Link", "default": "#" }
+  ]
+}
+{% endschema %}

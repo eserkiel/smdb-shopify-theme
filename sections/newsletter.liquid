@@ -1,0 +1,33 @@
+<section class="newsletter">
+  <h2 class="newsletter-title">{{ section.settings.newsletter_title }}</h2>
+  <p class="newsletter-sub">{{ section.settings.newsletter_subtitle }}</p>
+  <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Erfolgreich angemeldet!')">
+    <input type="email" class="newsletter-input" placeholder="{{ section.settings.newsletter_placeholder }}" required>
+    <button type="submit" class="newsletter-submit">{{ section.settings.newsletter_button }}</button>
+  </form>
+</section>
+
+<style>
+  .newsletter { background: #f5f5f7; padding: 80px 24px; text-align: center; }
+  .newsletter-title { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .newsletter-sub { font-size: 15px; color: rgba(0,0,0,0.55); margin-bottom: 32px; }
+  .newsletter-form { display: flex; max-width: 440px; margin: 0 auto; gap: 8px; }
+  .newsletter-input { flex: 1; padding: 14px 20px; font-size: 14px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(0,0,0,0.12); border-radius: 980px; background: #ffffff; outline: none; transition: border-color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); }
+  .newsletter-input:focus { border-color: #1d1d1f; }
+  .newsletter-input::placeholder { color: rgba(0,0,0,0.3); }
+  .newsletter-submit { padding: 14px 28px; background: #1d1d1f; color: #ffffff; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border-radius: 980px; transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); white-space: nowrap; border: none; cursor: pointer; }
+  .newsletter-submit:hover { background: #333; }
+  @media (max-width: 640px) { .newsletter-form { flex-direction: column; } }
+</style>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "newsletter_title", "label": "Titel", "default": "Stay connected" },
+    { "type": "text", "id": "newsletter_subtitle", "label": "Untertitel", "default": "Neue Drops, exklusive Angebote und mehr — direkt in dein Postfach." },
+    { "type": "text", "id": "newsletter_placeholder", "label": "Input Placeholder", "default": "Deine E-Mail" },
+    { "type": "text", "id": "newsletter_button", "label": "Button Text", "default": "Anmelden" }
+  ]
+}
+{% endschema %}

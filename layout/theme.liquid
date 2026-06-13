@@ -8,35 +8,19 @@
   {{ content_for_header }}
 </head>
 <body>
-  {% section 'header' %}
+  {{ content_for_layout }}
   
-  <main>
-    {{ content_for_layout }}
-  </main>
-  
-  {% section 'footer' %}
-  
-  <!-- Cart Sidebar -->
   <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
   <div class="cart-sidebar" id="cartSidebar">
-    <div class="cart-header">
-      <span class="cart-title">Warenkorb</span>
-      <button class="cart-close" onclick="toggleCart()">x</button>
-    </div>
-    <div class="cart-items" id="cartItems">
-      <div class="cart-empty">Dein Warenkorb ist leer</div>
-    </div>
+    <div class="cart-header"><span class="cart-title">Warenkorb</span><button class="cart-close" onclick="toggleCart()">x</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty">Dein Warenkorb ist leer</div></div>
     <div class="cart-footer" id="cartFooter" style="display:none;">
-      <div class="cart-total">
-        <span class="cart-total-label">Gesamt</span>
-        <span class="cart-total-price" id="cartTotal">0 EUR</span>
-      </div>
+      <div class="cart-total"><span class="cart-total-label">Gesamt</span><span class="cart-total-price" id="cartTotal">0 EUR</span></div>
       <button class="cart-checkout" onclick="window.location.href='/cart'">Zur Kasse</button>
       <p class="cart-shipping-note">Kostenloser Versand ab 75 EUR</p>
     </div>
   </div>
 
-  <!-- Size Modal -->
   <div class="size-modal-overlay" id="sizeModal">
     <div class="size-modal">
       <div class="size-modal-title" id="sizeModalTitle"></div>
@@ -47,7 +31,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast"></div>
 
   <script src="{{ 'theme.js' | asset_url }}"></script>

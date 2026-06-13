@@ -1,0 +1,34 @@
+<section class="lookbook" id="lookbook">
+  <div class="section-header"><div class="section-label">{{ section.settings.section_label }}</div><h2 class="section-title">{{ section.settings.section_title }}</h2></div>
+  <div class="lookbook-grid">
+    <div class="lookbook-item"><span class="lookbook-item-text">{{ section.settings.look_text_1 }}</span></div>
+    <div class="lookbook-item"><span class="lookbook-item-text">{{ section.settings.look_text_2 }}</span></div>
+    <div class="lookbook-item"><span class="lookbook-item-text">{{ section.settings.look_text_3 }}</span></div>
+    <div class="lookbook-item"><span class="lookbook-item-text">{{ section.settings.look_text_4 }}</span></div>
+  </div>
+</section>
+
+<style>
+  .lookbook { background: #000000; }
+  .lookbook .section-header { padding: 80px 24px 48px; }
+  .lookbook .section-label { color: rgba(255,255,255,0.6); }
+  .lookbook .section-title { color: #ffffff; }
+  .lookbook-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .lookbook-item { aspect-ratio: 4/5; background: #111; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .lookbook-item-text { font-size: clamp(24px, 3vw, 40px); font-weight: 200; color: rgba(255,255,255,0.15); letter-spacing: 6px; text-transform: uppercase; }
+  @media (max-width: 900px) { .lookbook-grid { grid-template-columns: 1fr; } }
+</style>
+
+{% schema %}
+{
+  "name": "Lookbook",
+  "settings": [
+    { "type": "text", "id": "section_label", "label": "Label", "default": "SS26" },
+    { "type": "text", "id": "section_title", "label": "Titel", "default": "Lookbook" },
+    { "type": "text", "id": "look_text_1", "label": "Look 1", "default": "Look 01" },
+    { "type": "text", "id": "look_text_2", "label": "Look 2", "default": "Look 02" },
+    { "type": "text", "id": "look_text_3", "label": "Look 3", "default": "Look 03" },
+    { "type": "text", "id": "look_text_4", "label": "Look 4", "default": "Look 04" }
+  ]
+}
+{% endschema %}
